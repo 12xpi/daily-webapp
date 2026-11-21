@@ -1479,19 +1479,23 @@
   function renderStepPrayers(aaPrayers, spinoza, aaProtocols) {
     const nav = document.getElementById('stepPrayers');
 
-    if (Array.isArray(spinoza)) {
-      spinoza.forEach(item => nav.appendChild(buildStepPrayer(item, true, 'icon_feather_32.png')));
-    }
+    // 1. Аудиозаписи
+    nav.appendChild(buildAudioGroup());
 
-    if (Array.isArray(aaPrayers) && aaPrayers.length > 0) {
-      nav.appendChild(buildPrayerGroup('Молитвы АА', aaPrayers, 'icon_pray_32.png'));
-    }
-
+    // 2. Протоколы АА
     if (Array.isArray(aaProtocols) && aaProtocols.length > 0) {
       nav.appendChild(buildPrayerGroup('Протоколы АА', aaProtocols, 'icon_list_32.png'));
     }
 
-    nav.appendChild(buildAudioGroup());
+    // 3. Молитвы АА
+    if (Array.isArray(aaPrayers) && aaPrayers.length > 0) {
+      nav.appendChild(buildPrayerGroup('Молитвы АА', aaPrayers, 'icon_pray_32.png'));
+    }
+
+    // 4. Спиноза
+    if (Array.isArray(spinoza)) {
+      spinoza.forEach(item => nav.appendChild(buildStepPrayer(item, true, 'icon_feather_32.png')));
+    }
   }
 
   function showEmpty() {
