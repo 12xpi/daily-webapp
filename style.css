@@ -710,8 +710,12 @@ body {
   justify-content: center;
   box-shadow: 0 1px 6px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(0, 0, 0, 0.04);
   cursor: pointer;
-  z-index: 50;
+  z-index: 1000;
   -webkit-tap-highlight-color: transparent;
+  /* Принудительное создание собственного слоя композиции для стабильной фиксации */
+  will-change: transform;
+  backface-visibility: hidden;
+  transform: translateZ(0);
 }
 
 .notes-fab:active {
